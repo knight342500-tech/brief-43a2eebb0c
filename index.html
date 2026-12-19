@@ -4,7 +4,7 @@ let key;
 const from64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 async function read(id){
  if(embedded)return from64(embedded[id]);
- const r=await fetch('./data/'+id+'.bin',{referrerPolicy:'no-referrer'});
+ const r=await fetch('./data/'+id+'.bin?v=2',{referrerPolicy:'no-referrer'});
  if(!r.ok)throw Error('network');
  const b=new Uint8Array(await r.arrayBuffer());
  return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(id)},key,b.slice(12));
